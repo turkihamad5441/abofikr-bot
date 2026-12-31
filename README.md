@@ -1,1 +1,0 @@
-# abofikr-bot
