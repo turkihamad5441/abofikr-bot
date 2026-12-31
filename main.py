@@ -357,7 +357,7 @@ async def banned_list_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
 
 
 def main() -> None:
-    token = os.getenv("BOT_TOKEN")
+    token = os.getenv("9033194094:AAFraAcEL9J_oI0YyaxNBJxO9jrwa3hAIdo")
     if not token:
         raise RuntimeError("لم يتم العثور على متغير البيئة BOT_TOKEN.")
 
