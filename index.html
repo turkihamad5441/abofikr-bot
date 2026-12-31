@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوت أبو فكرة 0.1.1 | الموقع ولوحة الأدمن</title>
+  <meta name="description" content="الموقع التعريفي ولوحة إدارة بوت أبو فكرة (@abofikrbot) إصدار 0.1.1 للقنوات والمجموعات والنقاط والمخالفين والمحظورين." />
+  <meta name="robots" content="index, follow" />
+  <!-- ضع وسم التحقق من Google Search Console هنا -->
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px 14px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 900px; margin: auto; display: grid; gap: 18px; }
+    .card { background: #1e293b; border-radius: 14px; padding: 22px; }
+    h1, h2, h3 { margin-top: 0; color: #38bdf8; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; margin-top: 10px; margin-bottom: 4px; font-weight: bold; font-size: 14px; }
+    input, select, textarea {
+      width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-family: inherit;
+    }
+    button, .btn {
+      display: inline-block; margin-top: 12px; padding: 9px 16px; border: none; border-radius: 8px;
+      background: #0284c7; color: #fff; font-weight: bold; cursor: pointer; text-decoration: none;
+    }
+    .muted { color: #cbd5e1; font-size: 14px; }
+    .ok { color: #86efac; margin-top: 10px; }
+    .hidden { display: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border: 1px solid #334155; padding: 8px; text-align: right; }
+    th { background: #0f172a; color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <h1>بوت أبو فكرة 💡 <small>(إصدار 0.1.1)</small></h1>
+      <p id="aboutText">
+        أهلاً بك! أنا صانع مشروع بوت <strong>أبو فكرة</strong> (<code>@abofikrbot</code>) لإدارة الأفكار والنقاط والتفاعل في القنوات والمجموعات.
+      </p>
+      <a class="btn" href="https://t.me/abofikrbot" target="_blank" rel="noopener">فتح البوت في تيليجرام</a>
+
+      <label for="customBio">تعديل نبذة التعريف:</label>
+      <textarea id="customBio" placeholder="اكتب تعريفك أو ملاحظاتك هنا..."></textarea>
+      <button type="button" id="saveBioBtn">تحديث التعريف</button>
+      <div id="bioStatus" class="ok"></div>
+    </section>
+
+    <section class="card">
+      <h2>دخول صفحة الأدمن</h2>
+      <p class="muted">أدخل اسم الأدمن لفتح لوحة الإدارة المحلية (للمزامنة الفعلية مع قاعدة البيانات والربط المباشر بالبوت يلزم ربطها بخادم/واجهة برمجية آمنة).</p>
+      <form id="adminLoginForm">
+        <div class="row">
+          <div>
+            <label for="adminName">اسم الأدمن</label>
+            <input id="adminName" type="text" required placeholder="مثال: مدير أبو فكرة" />
+          </div>
+          <div>
+            <label for="adminCode">معرّف الجلسة</label>
+            <input id="adminCode" type="text" required placeholder="مثال: ADMIN-01" />
+          </div>
+        </div>
+        <button type="submit">دخول صفحة الأدمن</button>
+      </form>
+      <div id="loginStatus" class="ok"></div>
+    </section>
+
+    <section id="adminPanel" class="card hidden">
+      <h2>لوحة الأدمن — إدارة القناة والمجموعة والصلاحيات والسجلات</h2>
+
+      <h3>1. ربط البوت بالقناة والمجموعة</h3>
+      <div class="row">
+        <div>
+          <label for="channelId">معرّف القناة (@channel أو -100...)</label>
+          <input id="channelId" type="text" placeholder="@my_channel" />
+        </div>
+        <div>
+          <label for="groupId">معرّف المجموعة (-100...)</label>
+          <input id="groupId" type="text" placeholder="-1001234567890" />
+        </div>
+      </div>
+      <button type="button" id="saveTargetsBtn">حفظ ربط القناة والمجموعة</button>
+      <div id="targetInfo" class="ok"></div>
+
+      <h3>2. نقاط الإداريين والمشرفين</h3>
+      <div class="row">
+        <div>
+          <label for="staffName">الاسم</label>
+          <input id="staffName" type="text" placeholder="اسم المشرف أو الإداري" />
+        </div>
+        <div>
+          <label for="staffRole">الدور</label>
+          <select id="staffRole">
+            <option value="إداري">إداري</option>
+            <option value="مشرف">مشرف</option>
+          </select>
+        </div>
+        <div>
+          <label for="staffPoints">النقاط</label>
+          <input id="staffPoints" type="number" value="50" />
+        </div>
+      </div>
+      <button type="button" id="addStaffBtn">إضافة / تحديث إداري أو مشرف</button>
+      <table>
+        <thead><tr><th>الاسم</th><th>الدور</th><th>النقاط</th></tr></thead>
+        <tbody id="staffTable"></tbody>
+      </table>
+
+      <h3>3. سجل المخالفين والمحظورين</h3>
+      <div class="row">
+        <div>
+          <label for="modType">النوع</label>
+          <select id="modType">
+            <option value="مخالف">مخالف</option>
+            <option value="محظور">محظور</option>
+          </select>
+        </div>
+        <div>
+          <label for="modUser">اسم / معرّف الشخص</label>
+          <input id="modUser" type="text" placeholder="مثال: @user1 أو 123456" />
+        </div>
+        <div>
+          <label for="modReason">السبب</label>
+          <input id="modReason" type="text" placeholder="سبب المخالفة أو الحظر" />
+        </div>
+      </div>
+      <button type="button" id="addModBtn">تسجيل في القائمة</button>
+      <table>
+        <thead><tr><th>النوع</th><th>الشخص</th><th>السبب</th></tr></thead>
+        <tbody id="modTable"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const saveBioBtn = document.getElementById("saveBioBtn");
+    const customBio = document.getElementById("customBio");
+    const aboutText = document.getElementById("aboutText");
+    const bioStatus = document.getElementById("bioStatus");
+    saveBioBtn.addEventListener("click", () => {
+      if (!customBio.value.trim()) return;
+      aboutText.textContent = customBio.value.trim();
+      bioStatus.textContent = "تم تحديث التعريف.";
+    });
+
+    const loginForm = document.getElementById("adminLoginForm");
+    const loginStatus = document.getElementById("loginStatus");
+    const adminPanel = document.getElementById("adminPanel");
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("adminName").value.trim();
+      const code = document.getElementById("adminCode").value.trim();
+      adminPanel.classList.remove("hidden");
+      loginStatus.textContent = `مرحبًا ${name} (${code}) — تم فتح لوحة الأدمن.`;
+    });
+
+    document.getElementById("saveTargetsBtn").addEventListener("click", () => {
+      const ch = document.getElementById("channelId").value.trim() || "غير محدد";
+      const gr = document.getElementById("groupId").value.trim() || "غير محدد";
+      document.getElementById("targetInfo").textContent = `القناة: ${ch} | المجموعة: ${gr}`;
+    });
+
+    const staffTable = document.getElementById("staffTable");
+    document.getElementById("addStaffBtn").addEventListener("click", () => {
+      const n = document.getElementById("staffName").value.trim();
+      const r = document.getElementById("staffRole").value;
+      const p = document.getElementById("staffPoints").value || "0";
+      if (!n) return;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${n}</td><td>${r}</td><td>${p}</td>`;
+      staffTable.appendChild(tr);
+      document.getElementById("staffName").value = "";
+    });
+
+    const modTable = document.getElementById("modTable");
+    document.getElementById("addModBtn").addEventListener("click", () => {
+      const t = document.getElementById("modType").value;
+      const u = document.getElementById("modUser").value.trim();
+      const reason = document.getElementById("modReason").value.trim() || "مخالفة قواعد التفاعل";
+      if (!u) return;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${t}</td><td>${u}</td><td>${reason}</td>`;
+      modTable.appendChild(tr);
+      document.getElementById("modUser").value = "";
+      document.getElementById("modReason").value = "";
+    });
+  </script>
+</body>
+</html>
